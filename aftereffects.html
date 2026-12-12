@@ -4,30 +4,262 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>After Effects Vault - Signal Stash</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-top: #161616;
+            --bg-bottom: #0c0c0c;
+            --panel: #1b1b1b;
+            --card: #1f1f1f;
+            --border: #3a3a3a;
+            --text: #f2f2f2;
+            --muted: #9a9a9a;
+            --link: #8ab8d9;
+            --meta: #7fbf93;
+            --accent: #d9a441;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        header { padding-top: 24px; }
+
+        .header-box {
+            border: 1px solid var(--border);
+            background: var(--panel);
+            padding: 22px 24px 16px;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .sub-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .sub-row p { color: var(--link); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .search-container { margin-top: 16px; }
+
+        #searchInput {
+            width: 100%;
+            background: #111;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 12px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        #searchInput:focus { border-color: var(--link); }
+        #searchInput::placeholder { color: #666; }
+
+        main { padding: 24px 0 8px; }
+
+        .plugin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .plugin-card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .art {
+            position: relative;
+            height: 190px;
+            background: linear-gradient(160deg, var(--a, #333) 0%, var(--b, #111) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .num {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid #555;
+            color: #ddd;
+            font-size: 10px;
+            padding: 2px 5px;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .badge { color: var(--meta); }
+        .version { color: var(--muted); }
+
+        h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .file-size { color: #666; }
+
+        .download-btn {
+            color: var(--link);
+            text-decoration: none;
+            border: 1px solid var(--link);
+            padding: 5px 10px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .download-btn:hover {
+            background: var(--link);
+            color: #0c0c0c;
+        }
+
+        .hidden { display: none !important; }
+
+        .no-results {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 0;
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 32px;
+            padding: 14px 0 28px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--accent);
+        }
+
+        footer p {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 30px; }
+            .art { height: 150px; }
+        }
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">SIGNAL<span>STASH</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html">Plugins</a></li>
-                <li><a href="daws.html">DAWs</a></li>
-                <li><a href="aftereffects.html" class="active">After Effects</a></li>
-                <li><a href="drumkits.html">Drumkits</a></li>
-            </ul>
-        </div>
-    </nav>
-
     <header>
         <div class="container">
-            <h1>After Effects Vault</h1>
-            <p>Download free presets, plugins, and editing essentials, vibecoded by Kronikk</p>
-           
-            <div class="search-container">
-                <input type="text" id="searchInput" placeholder="Search After Effects assets by name or category...">
+            <div class="header-box">
+                <div class="title-row">
+                    <h1>After Effects Vault</h1>
+                    <a href="index.html" class="logo">SIGNAL<span>STASH</span></a>
+                </div>
+
+                <div class="sub-row">
+                    <p>Download free presets, plugins, and editing essentials, vibecoded by Kronikk</p>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Plugins</a></li>
+                        <li><a href="daws.html">DAWs</a></li>
+                        <li><a href="aftereffects.html" class="active">After Effects</a></li>
+                        <li><a href="drumkits.html">Drumkits</a></li>
+                    </ul>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search After Effects assets by name or category...">
+                </div>
             </div>
         </div>
     </header>
@@ -35,48 +267,51 @@
     <main class="container">
         <div class="plugin-grid" id="pluginGrid">
 
-            <div class="plugin-card" data-name="twitch" data-category="plugin">
-                <div>
+            <div class="plugin-card" data-name="twitch" data-category="plugin" style="--a:#4a3a2a;--b:#0d0d0d;">
+                <div class="art"><span class="num">01</span></div>
+                <div class="card-body">
                     <div class="card-header">
-                        <span class="badge effect">Plugin</span>
+                        <span class="badge">Plugin</span>
                         <span class="version">v1.0</span>
                     </div>
                     <h3>Twitch</h3>
-                    <p>Wild camera shakes, glitch effects, and light flashes.</p>
-                </div>
-                <div class="card-footer">
-                    <span class="file-size">External Link</span>
-                    <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                    <p class="desc">Wild camera shakes, glitch effects, and light flashes.</p>
+                    <div class="card-footer">
+                        <span class="file-size">External Link</span>
+                        <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="plugin-card" data-name="sapphire" data-category="plugin">
-                <div>
+            <div class="plugin-card" data-name="sapphire" data-category="plugin" style="--a:#2a3f4a;--b:#0d0d0d;">
+                <div class="art"><span class="num">02</span></div>
+                <div class="card-body">
                     <div class="card-header">
-                        <span class="badge effect">Plugin Suite</span>
+                        <span class="badge">Plugin Suite</span>
                         <span class="version">Latest</span>
                     </div>
                     <h3>Boris FX Sapphire</h3>
-                    <p>Stunning visual effects, glows, lens flares, and transitions.</p>
-                </div>
-                <div class="card-footer">
-                    <span class="file-size">External Link</span>
-                    <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                    <p class="desc">Stunning visual effects, glows, lens flares, and transitions.</p>
+                    <div class="card-footer">
+                        <span class="file-size">External Link</span>
+                        <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="plugin-card" data-name="magic bullet looks" data-category="color grading">
-                <div>
+            <div class="plugin-card" data-name="magic bullet looks" data-category="color grading" style="--a:#3f2a4a;--b:#0d0d0d;">
+                <div class="art"><span class="num">03</span></div>
+                <div class="card-body">
                     <div class="card-header">
-                        <span class="badge dynamics">Color Grading</span>
+                        <span class="badge">Color Grading</span>
                         <span class="version">v4.0</span>
                     </div>
                     <h3>Magic Bullet Looks</h3>
-                    <p>Powerful color correction and cinematic looks for edits.</p>
-                </div>
-                <div class="card-footer">
-                    <span class="file-size">External Link</span>
-                    <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                    <p class="desc">Powerful color correction and cinematic looks for edits.</p>
+                    <div class="card-footer">
+                        <span class="file-size">External Link</span>
+                        <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                    </div>
                 </div>
             </div>
 
@@ -91,6 +326,24 @@
         <p>&copy; all vibecoded basically hi guys dont shut the website down please ok thansk</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        (function () {
+            var input = document.getElementById('searchInput');
+            var cards = document.querySelectorAll('#pluginGrid .plugin-card');
+            var noResults = document.getElementById('noResults');
+
+            input.addEventListener('input', function () {
+                var q = input.value.trim().toLowerCase();
+                var shown = 0;
+                cards.forEach(function (card) {
+                    var text = (card.dataset.name + ' ' + card.dataset.category + ' ' + card.textContent).toLowerCase();
+                    var match = q === '' || text.indexOf(q) !== -1;
+                    card.classList.toggle('hidden', !match);
+                    if (match) shown++;
+                });
+                noResults.classList.toggle('hidden', shown !== 0);
+            });
+        })();
+    </script>
 </body>
 </html>
