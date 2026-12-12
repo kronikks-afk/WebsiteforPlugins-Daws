@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>After Effects Vault - Signal Stash</title>
+    <title>DAWs & Video Vault - Signal Stash</title>
     <style>
         :root {
             --bg-top: #161616;
@@ -101,22 +101,6 @@
             text-decoration: underline;
         }
 
-        .search-container { margin-top: 16px; }
-
-        #searchInput {
-            width: 100%;
-            background: #111;
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 10px 12px;
-            font-size: 13px;
-            font-family: inherit;
-            outline: none;
-        }
-
-        #searchInput:focus { border-color: var(--link); }
-        #searchInput::placeholder { color: #666; }
-
         main { padding: 24px 0 8px; }
 
         .plugin-grid {
@@ -207,15 +191,6 @@
             color: #0c0c0c;
         }
 
-        .hidden { display: none !important; }
-
-        .no-results {
-            text-align: center;
-            color: var(--muted);
-            padding: 40px 0;
-            font-size: 13px;
-        }
-
         footer {
             margin-top: 32px;
             padding: 14px 0 28px;
@@ -243,107 +218,96 @@
         <div class="container">
             <div class="header-box">
                 <div class="title-row">
-                    <h1>After Effects Vault</h1>
+                    <h1>DAWs &amp; Hosts</h1>
                     <a href="index.html" class="logo">SIGNAL<span>STASH</span></a>
                 </div>
 
                 <div class="sub-row">
-                    <p>Download free presets, plugins, and editing essentials, vibecoded by Kronikk</p>
+                    <p>Download free DAWs or trial versions to host your VST3 plugins.</p>
                     <ul class="nav-links">
                         <li><a href="index.html">Plugins</a></li>
-                        <li><a href="daws.html">DAWs</a></li>
-                        <li><a href="aftereffects.html" class="active">After Effects</a></li>
+                        <li><a href="daws.html" class="active">DAWs</a></li>
+                        <li><a href="aftereffects.html">After Effects</a></li>
                         <li><a href="drumkits.html">Drumkits</a></li>
                     </ul>
-                </div>
-
-                <div class="search-container">
-                    <input type="text" id="searchInput" placeholder="Search After Effects assets by name or category...">
                 </div>
             </div>
         </div>
     </header>
 
     <main class="container">
-        <div class="plugin-grid" id="pluginGrid">
+        <div class="plugin-grid">
 
-            <div class="plugin-card" data-name="twitch" data-category="plugin" style="--a:#4a3a2a;--b:#0d0d0d;">
+            <div class="plugin-card" style="--a:#3b4a5a;--b:#0d0d0d;">
                 <div class="art"><span class="num">01</span></div>
                 <div class="card-body">
                     <div class="card-header">
-                        <span class="badge">Plugin</span>
-                        <span class="version">v1.0</span>
+                        <span class="badge">Free!</span>
+                        <span class="version">Latest</span>
                     </div>
-                    <h3>Twitch</h3>
-                    <p class="desc">Wild camera shakes, glitch effects, and light flashes.</p>
+                    <h3>FL Studio</h3>
+                    <p class="desc">World renowned digital audio workstation for Windows.</p>
                     <div class="card-footer">
-                        <span class="file-size">External Link</span>
-                        <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                        <span class="file-size">Cross-Platform</span>
+                        <a href="https://drive.google.com/file/d/1uLfmdr0qb1KaRr9cIOaKABPuhuomQzyS/view?usp=drive_link" target="_blank" class="download-btn">Download</a>
                     </div>
                 </div>
             </div>
 
-            <div class="plugin-card" data-name="sapphire" data-category="plugin" style="--a:#2a3f4a;--b:#0d0d0d;">
+            <div class="plugin-card" style="--a:#2f4a3f;--b:#0d0d0d;">
                 <div class="art"><span class="num">02</span></div>
                 <div class="card-body">
                     <div class="card-header">
-                        <span class="badge">Plugin Suite</span>
-                        <span class="version">Latest</span>
+                        <span class="badge">Free!</span>
+                        <span class="version">v4</span>
                     </div>
-                    <h3>Boris FX Sapphire</h3>
-                    <p class="desc">Stunning visual effects, glows, lens flares, and transitions.</p>
+                    <h3>FL Studio Mac</h3>
+                    <p class="desc">World renowned digital audio workstation for Mac.</p>
                     <div class="card-footer">
-                        <span class="file-size">External Link</span>
-                        <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                        <span class="file-size">Cross-Platform</span>
+                        <a href="https://drive.google.com/drive/folders/14jSt5tg7C25jqz6MhMIOma-1VtmOO4oI?usp=sharing" target="_blank" class="download-btn">Download</a>
                     </div>
                 </div>
             </div>
 
-            <div class="plugin-card" data-name="magic bullet looks" data-category="color grading" style="--a:#3f2a4a;--b:#0d0d0d;">
+            <div class="plugin-card" style="--a:#4a3a2a;--b:#0d0d0d;">
                 <div class="art"><span class="num">03</span></div>
                 <div class="card-body">
                     <div class="card-header">
-                        <span class="badge">Color Grading</span>
-                        <span class="version">v4.0</span>
+                        <span class="badge">Open Source</span>
+                        <span class="version">v3.x</span>
                     </div>
-                    <h3>Magic Bullet Looks</h3>
-                    <p class="desc">Powerful color correction and cinematic looks for edits.</p>
+                    <h3>Audacity</h3>
+                    <p class="desc">Famous open-source audio editor that now features real-time effect processing and VST3 support.</p>
                     <div class="card-footer">
-                        <span class="file-size">External Link</span>
-                        <a href="https://drive.google.com/drive/folders/your-link-here" target="_blank" class="download-btn">Download</a>
+                        <span class="file-size">Cross-Platform</span>
+                        <a href="https://www.audacityteam.org/" target="_blank" class="download-btn">Download</a>
                     </div>
                 </div>
             </div>
 
-        </div>
+            <div class="plugin-card" style="--a:#3f2a4a;--b:#0d0d0d;">
+                <div class="art"><span class="num">04</span></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="badge">Windows</span>
+                        <span class="version">Pro Tier</span>
+                    </div>
+                    <h3>Cakewalk</h3>
+                    <p class="desc">A fully powered production environment packed with mixing tools and comprehensive VST3 support.</p>
+                    <div class="card-footer">
+                        <span class="file-size">Windows Only</span>
+                        <a href="https://www.bandlab.com/products/cakewalk" target="_blank" class="download-btn">Download</a>
+                    </div>
+                </div>
+            </div>
 
-        <div id="noResults" class="no-results hidden">
-            <p>No After Effects assets found matching your search. Try another keyword!</p>
         </div>
     </main>
 
     <footer>
-        <p>&copy; all vibecoded basically hi guys dont shut the website down please ok thansk</p>
+        <p>&copy; all vibecoded by Kronikk_</p>
     </footer>
 
-    <script>
-        (function () {
-            var input = document.getElementById('searchInput');
-            var cards = document.querySelectorAll('#pluginGrid .plugin-card');
-            var noResults = document.getElementById('noResults');
-
-            input.addEventListener('input', function () {
-                var q = input.value.trim().toLowerCase();
-                var shown = 0;
-                cards.forEach(function (card) {
-                    var text = (card.dataset.name + ' ' + card.dataset.category + ' ' + card.textContent).toLowerCase();
-                    var match = q === '' || text.indexOf(q) !== -1;
-                    card.classList.toggle('hidden', !match);
-                    if (match) shown++;
-                });
-                noResults.classList.toggle('hidden', shown !== 0);
-            });
-        })();
-    </script>
 </body>
 </html>
